@@ -98,7 +98,7 @@ doc = [
 general-all = [
   "ansys-platform-instancemanagement==1.2.0",
   "ansys-tools-common==0.5.4",
-  "ansys-tools-visualization-interface[usd]==0.14.1",
+  "ansys-tools-visualization-interface[usd]==0.14.2",
   "beartype==0.23.1",
   "docker==7.2.0",
   "geomdl==5.5.1",
