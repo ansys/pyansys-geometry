@@ -87,7 +87,7 @@ doc = [
   "nbsphinx==0.9.8",
   "notebook==7.6.5",
   "numpydoc==1.11.0",
-  "pdf2image==1.17.0",
+  "pdf2image==1.17.1",
   "quarto-cli==1.11.9",
   "sphinx==9.1.1",
   "sphinx-autodoc-typehints==3.17.7",
