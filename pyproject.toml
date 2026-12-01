@@ -43,11 +43,11 @@ dependencies = [
 ]
 optional-dependencies.all = [
   "ansys-platform-instancemanagement>=1.0.3,<2",
-  "ansys-tools-visualization-interface[usd]>=0.14.0",
+  # Python version marker to be removed once usd-core supports 3.15
+  "ansys-tools-visualization-interface[usd]>=0.14.0; python_version<'3.15'",
   "docker>=6.0.1,<8",
   "pygltflib>=1.16,<2",
   "pyvista[jupyter]<1,>=0.38.1",
-  "usd-core>=24.0",
   "vtk<10,>=9",
 ]
 optional-dependencies.graphics = [
@@ -57,8 +57,8 @@ optional-dependencies.graphics = [
   "vtk<10,>=9",
 ]
 optional-dependencies.usd = [
-  "ansys-tools-visualization-interface[usd]>=0.14.0",
-  "usd-core>=24.0",
+  # Python version marker to be removed once usd-core supports 3.15
+  "ansys-tools-visualization-interface[usd]>=0.14.0; python_version<'3.15'",
 ]
 urls.Changelog = "https://github.com/ansys/pyansys-geometry/blob/main/doc/source/changelog.rst"
 urls.Discussions = "https://github.com/ansys/pyansys-geometry/discussions"
