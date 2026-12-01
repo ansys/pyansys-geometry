@@ -5,7 +5,7 @@ exclude: "tests/integration/files|uv\\.lock"
 repos:
 
   - repo: https://github.com/google/yamlfmt
-    rev: b5ca1890231d5e1e5181fef75a1be609d1e25029  # frozen: v0.21.0
+    rev: b5ca1890231d5e1e5181fef75a1be609d1e25029 # frozen: v0.21.0
     hooks:
       - id: yamlfmt
         args:
@@ -15,7 +15,7 @@ repos:
           - ".codacy.yml"
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: 57a6a0179af6096bc1f791cf92d4b0c3aaa84c41  # frozen: v2.31.3
+    rev: 57a6a0179af6096bc1f791cf92d4b0c3aaa84c41 # frozen: v2.31.3
     hooks:
       - id: pyproject-fmt
         args: [--keep-full-version]
@@ -50,7 +50,7 @@ repos:
 
   # this validates our github workflow files
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: d1da4c0f8c655437c971dd11256394e34b4dbedd  # frozen: 0.40.0
+    rev: d1da4c0f8c655437c971dd11256394e34b4dbedd # frozen: 0.40.0
     hooks:
       - id: check-github-workflows
 
