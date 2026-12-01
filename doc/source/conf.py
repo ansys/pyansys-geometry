@@ -102,7 +102,7 @@ def get_wheelhouse_assets_dictionary():
     assets_context_os = ["Linux", "Windows", "MacOS"]
     assets_context_runners = ["ubuntu-latest", "windows-latest", "macos-latest"]
     # Python 3.15 to be added once the first release supporting it is available
-    assets_context_python_versions = ["3.12", "3.13", "3.14"] # , "3.15"]
+    assets_context_python_versions = ["3.12", "3.13", "3.14"]  # , "3.15"]
     prefix_url, assets_context_version = get_release_prefix_url()
 
     assets = {}
