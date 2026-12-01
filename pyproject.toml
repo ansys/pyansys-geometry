@@ -98,7 +98,7 @@ doc = [
 general-all = [
   "ansys-platform-instancemanagement==1.2.0",
   "ansys-tools-common==0.5.4",
-  # PYTHON315HACK: Duplicate for ansys-tools-visualization-interface without the [usd] extra 
+  # PYTHON315HACK: Duplicate for ansys-tools-visualization-interface without the [usd] extra
   # PYTHON315HACK: to be removed once usd-core supports 3.15
   "ansys-tools-visualization-interface==0.14.2",
   # PYTHON315HACK: Python version marker to be removed once usd-core supports 3.15
