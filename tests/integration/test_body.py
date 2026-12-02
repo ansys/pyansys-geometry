@@ -985,6 +985,34 @@ def test_body_visibility(modeler: Modeler):
     assert body.is_visible
 
 
+def test_master_body_visibility_and_dead_tessellation(modeler: Modeler):
+    """Test master body visibility toggling and tessellation once the body is deleted."""
+    design = modeler.create_design("MasterBodyVisibility")
+    body = design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+    master_body = body._template
+
+    assert master_body.is_visible is True
+    master_body.is_visible = False
+    assert master_body.is_visible is False
+    assert body.is_visible is False
+    master_body.set_visibility(True)
+    assert master_body.is_visible is True
+    assert body.is_visible is True
+
+    design.delete_body(body)
+    assert master_body.is_alive is False
+
+    if are_graphics_available():
+        import pyvista as pv
+
+        multi_block = master_body.tessellate()
+        assert isinstance(multi_block, pv.MultiBlock)
+        assert multi_block.n_blocks == 0
+        poly_data = master_body.tessellate(merge=True)
+        assert isinstance(poly_data, pv.PolyData)
+        assert poly_data.n_points == 0
+
+
 def test_set_body_color(modeler: Modeler):
     """Test the getting and setting of body color."""
 
