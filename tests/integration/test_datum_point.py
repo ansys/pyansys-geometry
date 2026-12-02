@@ -22,10 +22,14 @@
 
 """Integration tests for the DatumPoint class."""
 
+import pytest
+
 from ansys.geometry.core.math.point import Point2D, Point3D
 from ansys.geometry.core.misc.units import UNITS
 from ansys.geometry.core.modeler import Modeler
 from ansys.geometry.core.sketch.sketch import Sketch
+
+from ..conftest import are_graphics_available
 
 
 def test_delete_datum_point(modeler: Modeler):
@@ -159,3 +163,17 @@ def test_search_datum_point(modeler: Modeler):
 
     # Unknown id returns None
     assert design.search_datum_point("non_existent_id") is None
+
+
+@pytest.mark.skipif(not are_graphics_available(), reason="Requires pyvista.")
+def test_datum_point_to_polydata(modeler: Modeler):
+    """Test the sphere representation of a datum point (centered on it, radius 0.3 mm)."""
+    design = modeler.create_design("DatumPointPolyData_Test")
+    dp = design.create_datum_point("DP1", Point3D([1, 2, 3], UNITS.mm))
+
+    polydata = dp._to_polydata()
+
+    # sphere of radius 0.3 mm centered on (1, 2, 3) mm, expressed in meters
+    assert polydata.bounds == pytest.approx(
+        (0.7e-3, 1.3e-3, 1.7e-3, 2.3e-3, 2.7e-3, 3.3e-3), abs=1e-5
+    )
