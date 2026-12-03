@@ -1894,3 +1894,15 @@ def test_plot_typed_selection_skips_uncolorable_item(modeler: Modeler, caplog):
     plotter.show()
 
     assert "does not provide writable color and id properties" in caplog.text
+
+
+@skip_no_xserver
+def test_component_plot_with_picking(modeler: Modeler, tmp_path):
+    """Test that plotting a component with picking enabled still produces a screenshot."""
+    design = modeler.create_design("ComponentPlotPicking")
+    design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+    screenshot = tmp_path / "component_picking.png"
+
+    design.plot(allow_picking=True, screenshot=str(screenshot))
+
+    assert screenshot.exists()
