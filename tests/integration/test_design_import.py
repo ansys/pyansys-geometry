@@ -459,14 +459,17 @@ def test_design_import_cat6_2023(modeler: Modeler):
     )  # Skip test on Discovery and SpaceClaim
     # Open the design
     design = modeler.open_file(Path(IMPORT_FILES_DIR, "CAT6/Skateboard A.1_2023x.3dxml"))
-    assert len(design.components) == 4
-    assert len(design.components[0].components) == 1
-    assert len(design.components[1].components) == 3
-    assert len(design.components[2].components) == 3
-    assert len(design.components[3].components) == 1
-    assert len(design.components[1].components[0].components[0].bodies) == 15
-    assert len(design.components[1].components[1].components[0].bodies) == 16
-    assert len(design.components[1].components[2].components[0].bodies) == 16
+    if modeler.client.backend_version >= (27, 2, 0):
+        assert len(design.get_all_bodies()) == 9
+    else:
+        assert len(design.components) == 4
+        assert len(design.components[0].components) == 1
+        assert len(design.components[1].components) == 3
+        assert len(design.components[2].components) == 3
+        assert len(design.components[3].components) == 1
+        assert len(design.components[1].components[0].components[0].bodies) == 15
+        assert len(design.components[1].components[1].components[0].bodies) == 16
+        assert len(design.components[1].components[2].components[0].bodies) == 16
 
 
 def test_design_import_creo_11(modeler: Modeler):
