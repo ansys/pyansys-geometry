@@ -24,7 +24,7 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
-  "ansys-api-discovery==1.2.21",
+  "ansys-api-discovery==1.2.22",
   "ansys-tools-common<1,>=0.3",
   "beartype>=0.11.0,<0.24",
   "geomdl<6,>=5",
@@ -73,7 +73,7 @@ urls.Source = "https://github.com/ansys/pyansys-geometry"
 # for local development.
 dev = [
   "pre-commit==4.7.0",
-  "ty==0.0.112",
+  "ty==0.0.114",
   { include-group = "doc" },
   { include-group = "tests" },
 ]
@@ -117,7 +117,7 @@ general-all = [
   "pyvista[jupyter]==0.49.3",
   "requests==2.34.2",
   "scipy==1.18.1",
-  "semver==3.1.3",
+  "semver==3.2.0",
   "six==1.17.0",
   "vtk==9.7.2",
 ]
