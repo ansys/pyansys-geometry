@@ -24,7 +24,7 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
-  "ansys-api-discovery==1.2.22",
+  "ansys-api-discovery==1.2.23",
   "ansys-tools-common<1,>=0.3",
   "beartype>=0.11.0,<0.24",
   "geomdl<6,>=5",
@@ -73,7 +73,7 @@ urls.Source = "https://github.com/ansys/pyansys-geometry"
 # for local development.
 dev = [
   "pre-commit==4.7.0",
-  "ty==0.0.114",
+  "ty==0.0.115",
   { include-group = "doc" },
   { include-group = "tests" },
 ]
@@ -85,12 +85,12 @@ doc = [
   "myst-parser==5.2.0",
   "nbconvert==7.17.2",
   "nbsphinx==0.9.8",
-  "notebook==7.6.5",
+  "notebook==7.6.6",
   "numpydoc==1.11.0",
   "pdf2image==1.17.1",
   "quarto-cli==1.11.9",
   "sphinx==9.1.1",
-  "sphinx-autodoc-typehints==3.17.7",
+  "sphinx-autodoc-typehints==3.17.8",
   "sphinx-copybutton==0.5.2",
   "sphinx-jinja==2.0.2",
   { include-group = "general-all" },
@@ -106,8 +106,8 @@ general-all = [
   "beartype==0.23.1",
   "docker==7.2.0",
   "geomdl==5.5.1",
-  "grpcio==1.85.4",
-  "grpcio-health-checking==1.85.4",
+  "grpcio==1.86.0",
+  "grpcio-health-checking==1.86.0",
   "matplotlib==3.11.2",
   "numpy==2.5.5",
   "pint==0.26.2",
