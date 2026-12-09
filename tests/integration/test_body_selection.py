@@ -22,13 +22,17 @@
 
 """Integration tests for BodySelectionBuilder."""
 
+from pint import Quantity
 import pytest
 
 from ansys.geometry.core import Modeler
 from ansys.geometry.core.connection.backend import BackendType
 from ansys.geometry.core.designer.edge import CurveType
 from ansys.geometry.core.designer.face import SurfaceType
+from ansys.geometry.core.math import Plane, Point2D, Point3D
+from ansys.geometry.core.misc.units import UNITS
 from ansys.geometry.core.selection_builder.selection_builder import RangeType
+from ansys.geometry.core.sketch import Sketch
 
 from .conftest import FILES_DIR
 
@@ -167,6 +171,56 @@ def test_get_bodies_with_z_location(modeler: Modeler):
         range_type=RangeType.RANGETYPE_INTERSECT, min=6.0, max=10.0
     )
     assert len(result.items) == 9
+
+
+@pytest.mark.parametrize("entity_type", ["bodies", "faces", "edges"])
+@pytest.mark.parametrize("axis", ["x", "y", "z"])
+@pytest.mark.parametrize("range_type", list(RangeType))
+@pytest.mark.parametrize(
+    "bounds, expected_indices",
+    [
+        pytest.param({}, (0, 1, 2), id="omitted"),
+        pytest.param({"min": None, "max": None}, (0, 1, 2), id="explicit-none"),
+        pytest.param({"min": Quantity(2, UNITS.m)}, (2,), id="min-only"),
+        pytest.param({"max": Quantity(-2, UNITS.m)}, (0,), id="max-only"),
+        pytest.param(
+            {"min": Quantity(-2, UNITS.m), "max": Quantity(2, UNITS.m)},
+            (1,),
+            id="bounded",
+        ),
+    ],
+)
+def test_location_selection_bounds(
+    modeler: Modeler, entity_type, axis, range_type, bounds, expected_indices
+):
+    """Verify exact entity IDs for unrestricted, one-sided, and bounded selections."""
+    design = modeler.create_design("Location selection bounds")
+    bodies = [
+        design.extrude_sketch(
+            f"Box {center}",
+            Sketch(Plane(Point3D([center, center, center - 1], unit=UNITS.m))).box(
+                Point2D([0, 0], unit=UNITS.m), Quantity(2, UNITS.m), Quantity(2, UNITS.m)
+            ),
+            Quantity(2, UNITS.m),
+        )
+        for center in (-4, 0, 4)
+    ]
+    expected_entities = [
+        entity
+        for index in expected_indices
+        for entity in (
+            [bodies[index]] if entity_type == "bodies" else getattr(bodies[index], entity_type)
+        )
+    ]
+    expected_counts = {"bodies": 1, "faces": 6, "edges": 12}
+    assert len(expected_entities) == len(expected_indices) * expected_counts[entity_type]
+
+    selection = getattr(modeler.create_selection_builder(), entity_type)
+    result = getattr(selection, f"get_{entity_type}_with_{axis}_location")(
+        range_type=range_type, **bounds
+    )
+    assert {entity.id for entity in result.items} == {entity.id for entity in expected_entities}
+    assert len(result.items) == len(expected_entities)
 
 
 def test_get_bodies_with_color(modeler: Modeler):

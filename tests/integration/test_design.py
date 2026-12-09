@@ -5344,6 +5344,7 @@ def test_set_length_scale(modeler: Modeler):
     result = design.set_length_scale(LengthScale.LARGE)
     assert result
     assert design.length_scale == LengthScale.LARGE
+    assert str(design.length_scale) == "LARGE"
     assert DEFAULT_UNITS.SERVER_LENGTH == UNITS.km
 
     # Attempting to set length scale on a non-empty design should raise an error
@@ -5355,3 +5356,71 @@ def test_set_length_scale(modeler: Modeler):
     new_design = modeler.create_design("NewLengthScaleTest")
     assert new_design.length_scale == LengthScale.STANDARD
     assert DEFAULT_UNITS.SERVER_LENGTH == UNITS.m
+
+
+def test_export_to_disco_is_deprecated(modeler: Modeler, tmp_path: Path):
+    """Test that the deprecated ``export_to_disco`` warns and still exports a DSCO file."""
+    design = modeler.create_design("DeprecatedDisco")
+    design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+
+    with pytest.warns(DeprecationWarning, match="export_to_disco"):
+        file_location = design.export_to_disco(tmp_path)
+
+    assert file_location == tmp_path / "DeprecatedDisco.dsco"
+    assert file_location.exists()
+
+
+def test_download_without_exportable_bodies_fails(modeler: Modeler, tmp_path: Path):
+    """Test that a failing export (empty design) raises after the streaming fallback."""
+    skip_if_no_geometry_service(modeler, "test_download_without_exportable_bodies_fails", "STEP")
+    design = modeler.create_design("EmptyStepExport")
+
+    with pytest.raises(GeometryExitedError):
+        design.download(tmp_path / "empty.stp", DesignFileFormat.STEP)
+
+
+def test_add_beam_circular_profile_invalid_inputs(modeler: Modeler):
+    """Test that invalid radius and non-perpendicular directions are rejected."""
+    design = modeler.create_design("BeamProfileErrors")
+
+    with pytest.raises(ValueError, match="Radius must be a real positive value."):
+        design.add_beam_circular_profile("Profile", Quantity(0, UNITS.mm))
+
+    with pytest.raises(ValueError, match="Direction X and direction Y must be perpendicular."):
+        design.add_beam_circular_profile(
+            "Profile",
+            Quantity(10, UNITS.mm),
+            direction_x=UNITVECTOR3D_X,
+            direction_y=UNITVECTOR3D_X,
+        )
+    assert len(design.beam_profiles) == 0
+
+
+def test_delete_beam_profile(modeler: Modeler):
+    """Test deleting beam profiles by instance and by name, and deleting a missing one."""
+    design = modeler.create_design("DeleteBeamProfile")
+    profile_1 = design.add_beam_circular_profile("Profile1", Quantity(10, UNITS.mm))
+    design.add_beam_circular_profile("Profile2", Quantity(20, UNITS.mm))
+    assert len(design.beam_profiles) == 2
+
+    design.delete_beam_profile(profile_1)
+    assert [profile.name for profile in design.beam_profiles] == ["Profile2"]
+
+    design.delete_beam_profile("Profile2")
+    assert len(design.beam_profiles) == 0
+
+    # Deleting a profile that no longer exists is ignored
+    design.delete_beam_profile("Profile2")
+    assert len(design.beam_profiles) == 0
+
+
+def test_open_file_with_datum_points(modeler: Modeler, tmp_path: Path):
+    """Test that datum points are read back when reopening an exported design."""
+    design = modeler.create_design("DatumPointRoundTrip")
+    design.create_datum_point("DP1", Point3D([1, 2, 3], UNITS.mm))
+
+    reopened = modeler.open_file(design.export_to_scdocx(tmp_path))
+
+    assert len(reopened.datum_points) == 1
+    assert reopened.datum_points[0].name == "DP1"
+    assert reopened.datum_points[0].value == Point3D([1, 2, 3], UNITS.mm)
