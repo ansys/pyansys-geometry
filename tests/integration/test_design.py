@@ -5355,3 +5355,113 @@ def test_set_length_scale(modeler: Modeler):
     new_design = modeler.create_design("NewLengthScaleTest")
     assert new_design.length_scale == LengthScale.STANDARD
     assert DEFAULT_UNITS.SERVER_LENGTH == UNITS.m
+
+
+def test_reset_placement(modeler: Modeler):
+    """Test that resetting a placement is a ``modify_placement`` call without arguments."""
+    component = modeler.create_design("ResetPlacement").add_component("Component")
+
+    with patch.object(component, "modify_placement") as modify_placement:
+        component.reset_placement()
+
+    modify_placement.assert_called_once_with()
+
+
+def test_create_beams_legacy_backend(modeler: Modeler):
+    """Test creating beams through the legacy path used before 25R2."""
+    design = modeler.create_design("LegacyBeams")
+    profile = design.add_beam_circular_profile("Profile", Quantity(10, UNITS.mm))
+    segments = [
+        (Point3D([0, 0, 0]), Point3D([1, 0, 0])),
+        (Point3D([0, 0, 0]), Point3D([0, 1, 0])),
+    ]
+
+    # The legacy gRPC service is not available on every server: stub only its response
+    with (
+        patch.object(modeler.client, "_backend_version", (25, 1, 0)),
+        patch.object(
+            design._grpc_client.services.beams,
+            "create_beam_segments",
+            return_value={"beam_ids": ["legacy-1", "legacy-2"]},
+        ),
+    ):
+        beams = design.create_beams(segments, profile)
+
+    assert [beam.id for beam in beams] == ["legacy-1", "legacy-2"]
+    assert design.beams == beams
+
+
+def test_add_design_points_legacy_backend(modeler: Modeler):
+    """Test adding design points through the datum points path used before 27R1."""
+    design = modeler.create_design("LegacyDesignPoints")
+
+    with patch.object(modeler.client, "_backend_version", (27, 0, 0)):
+        design.add_design_points("Points", [Point3D([1, 1, 1]), Point3D([2, 2, 2])])
+
+    assert len(design.design_points) == 2
+
+
+def test_search_and_delete_beam_in_nested_component(modeler: Modeler):
+    """Test searching and deleting a beam that lives in a nested component."""
+    design = modeler.create_design("NestedBeams")
+    nested = design.add_component("Nested")
+    other = design.add_component("Other")
+    profile = design.add_beam_circular_profile("Profile", Quantity(10, UNITS.mm))
+    beam = nested.create_beam(Point3D([0, 0, 0]), Point3D([1, 0, 0]), profile)
+
+    assert design.search_beam(beam.id).id == beam.id
+    assert design.search_beam("non_existent_id") is None
+
+    # A component that does not own the beam cannot delete it
+    other.delete_beam(beam)
+    assert design.search_beam(beam.id) is not None
+
+    design.delete_beam(beam.id)
+    assert design.search_beam(beam.id) is None
+    assert not nested.beams[0].is_alive
+
+
+def test_search_and_delete_datum_plane_in_nested_component(modeler: Modeler):
+    """Test searching and deleting a datum plane that lives in a nested component."""
+    if modeler.client.backend_version < (27, 1, 0):
+        pytest.skip("Datum planes are only supported from 27R1.")
+
+    design = modeler.create_design("NestedDatumPlanes")
+    nested = design.add_component("Nested")
+    other = design.add_component("Other")
+    plane = nested.create_datum_plane("Plane", Plane(Point3D([0, 0, 1])))
+
+    assert design.search_plane(plane.id).id == plane.id
+    assert design.search_plane("non_existent_id") is None
+
+    # A component that does not own the datum plane cannot delete it
+    other.delete_datum_plane(plane)
+    assert plane.is_alive
+
+    nested.delete_datum_plane(plane)
+    assert not plane.is_alive
+
+
+def test_move_bodies_to_component_with_tracker(modeler: Modeler):
+    """Test moving bodies between components when the design is updated from the tracker."""
+    if modeler.client.backend_version < (27, 1, 0):
+        pytest.skip("Moving bodies between components is only supported from 27R1.")
+
+    design = modeler.create_design("MoveBodiesWithTracker")
+    source = design.add_component("Source")
+    target = design.add_component("Target")
+    source.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+
+    with patch.object(pyansys_geo, "USE_TRACKER_TO_UPDATE_DESIGN", True):
+        target.move_bodies_to_component(source.bodies)
+
+    assert [body.name for body in target.bodies] == ["Box"]
+    assert len(source.bodies) == 0
+
+
+def test_import_named_selections_on_design_raises(modeler: Modeler):
+    """Test that named selections can only be imported on components, not on the design."""
+    design = modeler.create_design("ImportNamedSelectionsOnDesign")
+
+    with pytest.raises(ValueError, match="cannot be used on a Design object"):
+        design.import_named_selections()
