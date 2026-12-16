@@ -184,7 +184,7 @@ class GRPCAdminServiceV1(GRPCAdminService):
         from ansys.api.discovery.v1.commands.application_pb2 import UndoRequest
 
         # Create the request - assumes all inputs are valid and of the proper type
-        request = UndoRequest(steps = kwargs["steps"])
+        request = UndoRequest(steps=kwargs["steps"])
 
         # Call the gRPC service
         response = self.stub.Undo(request=request)

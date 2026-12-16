@@ -179,8 +179,7 @@ class GRPCAdminServiceV0(GRPCAdminService):
     @protect_grpc
     def undo(self, **kwargs) -> dict:  # noqa: D102
         raise NotImplementedError(
-            f"Method '{self.__class__.__name__}.undo' is not "
-            "implemented in this protofile version."
+            f"Method '{self.__class__.__name__}.undo' is not implemented in this protofile version."
         )
 
     @protect_grpc
