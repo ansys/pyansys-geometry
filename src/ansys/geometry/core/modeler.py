@@ -329,6 +329,7 @@ class Modeler:
         This method is available starting on Ansys release 27R2.
         """
         self._grpc_client.services.admin.undo(steps=steps)
+        self.get_active_design()
 
     def _upload_file(
         self,

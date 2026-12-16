@@ -1172,7 +1172,7 @@ def test_modeler_undo(modeler: Modeler):
 
     modeler.undo(steps=1)
 
-    assert len(modeler.get_active_design().bodies) == 0
+    assert len(modeler.design.bodies) == 0
 
 
 def test_named_selections(modeler: Modeler):
