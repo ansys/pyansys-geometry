@@ -1155,6 +1155,26 @@ def test_modeler(modeler: Modeler):
     assert design is not None
 
 
+def test_modeler_undo(modeler: Modeler):
+    """Test that undo removes a body created in the active design."""
+    if modeler.client.services.version == GeometryApiProtos.V0:
+        pytest.skip("Undo requires proto v1 support.")
+    if modeler.client.backend_type in (
+        BackendType.CORE_WINDOWS,
+        BackendType.CORE_LINUX,
+        BackendType.DISCOVERY_HEADLESS,
+    ):
+        pytest.skip("Undo is not supported on this backend.")
+
+    design = modeler.create_design("UndoTest")
+    design.create_block("UndoBlock", Point3D([0, 0, 0]), Point3D([1, 1, 1]))
+    assert len(design.bodies) == 1
+
+    modeler.undo(steps=1)
+
+    assert len(modeler.get_active_design().bodies) == 0
+
+
 def test_named_selections(modeler: Modeler):
     """Test for verifying the correct creation of ``NamedSelection``."""
     # Create your design on the server side

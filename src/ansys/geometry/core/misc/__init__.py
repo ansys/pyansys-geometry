@@ -47,6 +47,7 @@ from ansys.geometry.core.misc.checks import (
     graphics_required,
     kwargs_passed_not_accepted,
     min_backend_version,
+    not_supported_on_headless,
     run_if_graphics_required,
     run_if_usd_required,
     usd_required,

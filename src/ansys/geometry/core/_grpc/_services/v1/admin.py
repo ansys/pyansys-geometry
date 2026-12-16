@@ -180,6 +180,19 @@ class GRPCAdminServiceV1(GRPCAdminService):
         return {"success": response.set_response.success}
 
     @protect_grpc
+    def undo(self, **kwargs) -> dict:  # noqa: D102
+        from ansys.api.discovery.v1.commands.application_pb2 import UndoRequest
+
+        # Create the request - assumes all inputs are valid and of the proper type
+        request = UndoRequest(steps = kwargs["steps"])
+
+        # Call the gRPC service
+        response = self.stub.Undo(request=request)
+
+        # Convert the response to a dictionary
+        return {"success": response.command_response.success}
+
+    @protect_grpc
     def close(self, **kwargs) -> dict:  # noqa: D102
         from ansys.api.discovery.v1.commands.application_pb2 import CloseApplicationRequest
 

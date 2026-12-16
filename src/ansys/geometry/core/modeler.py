@@ -37,7 +37,11 @@ import ansys.geometry.core.connection.defaults as pygeom_defaults
 from ansys.geometry.core.connection.transport import _handle_transport_mode
 from ansys.geometry.core.errors import GeometryRuntimeError
 from ansys.geometry.core.misc.auxiliary import prepare_file_for_server_upload
-from ansys.geometry.core.misc.checks import check_type, min_backend_version
+from ansys.geometry.core.misc.checks import (
+    check_type,
+    min_backend_version,
+    not_supported_on_headless,
+)
 from ansys.geometry.core.misc.options import ImportOptions, ImportOptionsDefinitions
 from ansys.geometry.core.selection_builder.selection_builder import SelectionBuilder
 from ansys.geometry.core.tools.measurement_tools import MeasurementTools
@@ -298,6 +302,33 @@ class Modeler:
         :func:`close() <ansys.geometry.core.modeler.Modeler.close>`.
         """
         self.close(close_design=close_design)
+
+    @not_supported_on_headless
+    @min_backend_version(27, 1, 0)
+    def undo(self, steps: int | None = None) -> None:
+        """Undo operations performed in the current application session.
+
+        Parameters
+        ----------
+        steps : int, default: None
+            Number of operations to undo. If ``None``, the backend default is used.
+
+        Returns
+        -------
+        None
+
+        Raises
+        ------
+        GeometryRuntimeError
+            If the undo operation fails.
+        NotImplementedError
+            If the selected API protocol does not support undo.
+
+        Notes
+        -----
+        This method is available starting on Ansys release 27R2.
+        """
+        self._grpc_client.services.admin.undo(steps=steps)
 
     def _upload_file(
         self,
