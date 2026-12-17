@@ -76,6 +76,11 @@ class GRPCAdminService(ABC):  # pragma: no cover
         pass
 
     @abstractmethod
+    def redo(self, **kwargs) -> dict:
+        """Redo one or more operations."""
+        pass
+
+    @abstractmethod
     def close(self, **kwargs) -> dict:
         """Shutdown the server."""
         pass

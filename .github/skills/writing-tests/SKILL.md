@@ -23,6 +23,8 @@ Write test code to test code in a detailed way. For example, if the code alters 
 Document briefly what the test is doing through a docstring.
 If the code to be tested has paths that raise errors, test those scenarios.
 Avoid using mocks or monkeypatching if possible. Attempt to test in a true environment with real objects and interactions.
+Do not include proto-version guards or skips unless the user specifically asks for protocol-specific
+coverage.
 
 ### Step 3: Run the test and verify results
 Change directory into the pyansys-geometry directory.

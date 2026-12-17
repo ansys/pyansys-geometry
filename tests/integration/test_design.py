@@ -1157,8 +1157,6 @@ def test_modeler(modeler: Modeler):
 
 def test_modeler_undo(modeler: Modeler):
     """Test that undo removes a body created in the active design."""
-    if modeler.client.services.version == GeometryApiProtos.V0:
-        pytest.skip("Undo requires proto v1 support.")
     if modeler.client.backend_type in (
         BackendType.CORE_WINDOWS,
         BackendType.CORE_LINUX,
@@ -1173,6 +1171,39 @@ def test_modeler_undo(modeler: Modeler):
     modeler.undo(steps=1)
 
     assert len(modeler.design.bodies) == 0
+
+    design.create_block("UndoBlockDefault", Point3D([0, 0, 0]), Point3D([1, 1, 1]))
+    assert len(modeler.design.bodies) == 1
+
+    modeler.undo()
+
+    assert len(modeler.design.bodies) == 0
+
+
+def test_modeler_redo(modeler: Modeler):
+    """Test that redo restores a body that was undone in the active design."""
+    if modeler.client.backend_type in (
+        BackendType.CORE_WINDOWS,
+        BackendType.CORE_LINUX,
+        BackendType.DISCOVERY_HEADLESS,
+    ):
+        pytest.skip("Redo is not supported on this backend.")
+
+    design = modeler.create_design("RedoTest")
+    design.create_block("RedoBlock", Point3D([0, 0, 0]), Point3D([1, 1, 1]))
+    assert len(design.bodies) == 1
+
+    modeler.undo(steps=1)
+    assert len(modeler.design.bodies) == 0
+
+    modeler.redo(steps=1)
+    assert len(modeler.design.bodies) == 1
+
+    modeler.undo()
+    assert len(modeler.design.bodies) == 0
+
+    modeler.redo()
+    assert len(modeler.design.bodies) == 1
 
 
 def test_named_selections(modeler: Modeler):

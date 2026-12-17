@@ -328,8 +328,38 @@ class Modeler:
         -----
         This method is available starting on Ansys release 27R2.
         """
-        self._grpc_client.services.admin.undo(steps=steps)
-        self.get_active_design()
+        response = self._grpc_client.services.admin.undo(steps=steps)
+        if response.get("success"):
+            self.get_active_design()
+
+    @not_supported_on_headless
+    @min_backend_version(27, 1, 0)
+    def redo(self, steps: int | None = None) -> None:
+        """Redo operations that were previously undone in the current application session.
+
+        Parameters
+        ----------
+        steps : int, default: None
+            Number of operations to redo. If ``None``, the backend default is used.
+
+        Returns
+        -------
+        None
+
+        Raises
+        ------
+        GeometryRuntimeError
+            If the redo operation fails.
+        NotImplementedError
+            If the selected API protocol does not support redo.
+
+        Notes
+        -----
+        This method is available starting on Ansys release 27R2.
+        """
+        response = self._grpc_client.services.admin.redo(steps=steps)
+        if response.get("success"):
+            self.get_active_design()
 
     def _upload_file(
         self,
