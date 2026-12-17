@@ -15,13 +15,13 @@ repos:
           - ".codacy.yml"
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: 50e0f3aee9dc5747a5f173f79a7417403c18dda6 # frozen: v2.30.3
+    rev: 6047d757bd7d8cf96bb6abdad75b15edd93f489b # frozen: v2.31.4
     hooks:
       - id: pyproject-fmt
         args: [--keep-full-version]
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 25bcf95026b96e2dd3c0aec3090c3d6ef6ca2e6c # frozen: v0.17.3
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
     hooks:
       - id: ruff-check
       - id: ruff-format
@@ -41,7 +41,7 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/ansys/pre-commit-hooks
-    rev: 55c5b6a5439abd847613579c6924da750e8b78b2 # frozen: v0.8.0
+    rev: 096d4a2ef2adf0a1613adad22cea9bcb0c4ec21f # frozen: v0.8.5
     hooks:
       - id: add-license-headers
         files: '(src|examples|tests|doc|docker)/.*\.(py)'
@@ -50,7 +50,7 @@ repos:
 
   # this validates our github workflow files
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: a76b92851fc9eede9f9bc4073eb55202f34eb0df # frozen: 0.39.0
+    rev: d1da4c0f8c655437c971dd11256394e34b4dbedd # frozen: 0.40.0
     hooks:
       - id: check-github-workflows
 

@@ -1394,6 +1394,43 @@ def test_old_backend_version(modeler: Modeler, fake_modeler_old_backend_242: Mod
     assert hello[0].faces == []
 
 
+def test_named_selection_datum_entities_on_old_backend(modeler: Modeler):
+    """Test that datum entities of a named selection are empty on backends older than 27R1."""
+    design = modeler.create_design("OldBackendNamedSelection")
+    box = design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+    named_selection = design.create_named_selection("NS", bodies=[box])
+
+    with patch.object(modeler.client, "_backend_version", (27, 0, 0)):
+        assert named_selection.datum_planes == []
+        assert named_selection.coordinate_systems == []
+        assert named_selection.datum_points == []
+
+
+def test_reopened_named_selection_datum_entities(modeler: Modeler, tmp_path: Path):
+    """Test datum planes, coordinate systems and datum points of a reopened named selection."""
+    if modeler.client.backend_version < (27, 1, 0):
+        pytest.skip("Datum entities in named selections are only supported from 27R1.")
+
+    design = modeler.create_design("ReopenedNamedSelection")
+    box = design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+    datum_plane = design.create_datum_plane("Plane1", Plane(Point3D([0, 0, 2], UNITS.m)))
+    coordinate_system = design.create_coordinate_system("CS1", Frame(Point3D([0, 0, 3], UNITS.m)))
+    datum_point = design.create_datum_point("DP1", Point3D([1, 0, 0], UNITS.m))
+    design.create_named_selection(
+        "NS",
+        bodies=[box],
+        datum_planes=[datum_plane],
+        coordinate_systems=[coordinate_system],
+        datum_points=[datum_point],
+    )
+
+    reopened_ns = modeler.open_file(design.export_to_scdocx(tmp_path)).named_selections[0]
+
+    assert [dp.name for dp in reopened_ns.datum_planes] == ["Plane1"]
+    assert [cs.name for cs in reopened_ns.coordinate_systems] == ["CS1"]
+    assert [dp.name for dp in reopened_ns.datum_points] == ["DP1"]
+
+
 def test_empty_named_selection(modeler: Modeler):
     """Test for verifying the creation of an empty ``NamedSelection``."""
     # Create your design on the server side
