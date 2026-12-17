@@ -217,16 +217,16 @@ wheels = [
 
 [[package]]
 name = "ansys-api-discovery"
-version = "1.2.24"
+version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansys-api-geometry" },
     { name = "grpcio" },
     { name = "protobuf" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/38/2b/5d7f1abc912c68d5e41b43ed9737af7bb819101623f1e021817d83537af5/ansys_api_discovery-1.2.24.tar.gz", hash = "sha256:f3117e8503eb911b417cb62e400747bb13a557179ce853cfa356ada6ac94726a", size = 102250, upload-time = "2026-12-09T14:37:58.833Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/9d/f8b4ba32ec14efbd5e98ccc563ca6f82a22b0915b81d2ec73b0d2d13e864/ansys_api_discovery-1.3.0.tar.gz", hash = "sha256:759a0400d8526be98dad068eb1ac54cecff0ce8f802d0b0a29ab2120f48c2f9a", size = 102029, upload-time = "2026-12-17T07:51:29.79Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/04/ad/aae8198d9f0c3df58fad8afdcf39328ab023a6026560dd64b67b798bcff6/ansys_api_discovery-1.2.24-py3-none-any.whl", hash = "sha256:0db263f00eda500b5338e43f317efcfcc9917ae6333e4ef693d054cd6f412a8e", size = 1415669, upload-time = "2026-12-09T14:37:57.291Z" },
+    { url = "https://files.pythonhosted.org/packages/51/7d/b8b40aefe1be5ffc0884092338bc0ea62face7ecc1fcb6b4913e63296614/ansys_api_discovery-1.3.0-py3-none-any.whl", hash = "sha256:5c01fddfc946643e977c5a4e97679581067f6da8fc473eb8f850e5b9d3c3e292", size = 1410799, upload-time = "2026-12-17T07:51:28.357Z" },
 ]
 
 [[package]]
@@ -441,7 +441,7 @@ tests-minimal = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ansys-api-discovery", specifier = "==1.2.24" },
+    { name = "ansys-api-discovery", specifier = ">=1.3,<1.4" },
     { name = "ansys-platform-instancemanagement", marker = "extra == 'all'", specifier = ">=1.0.3,<2" },
     { name = "ansys-tools-common", specifier = ">=0.3,<1" },
     { name = "ansys-tools-visualization-interface", marker = "extra == 'graphics'", specifier = ">=0.2.6" },
