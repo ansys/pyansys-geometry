@@ -474,3 +474,19 @@ def test_vtk_integration_with_pyvista(modeler: Modeler):
     assert hasattr(pv_obj, "faces")
     assert pv_obj.n_points > 0
     assert pv_obj.n_cells > 0
+
+
+@pytest.mark.skipif(
+    not are_graphics_available(), reason="Skipping due to graphics requirements missing"
+)
+def test_component_tessellate_skips_dead_subcomponents(modeler: Modeler):
+    """Test that subcomponents that are no longer alive are not tessellated."""
+    design = modeler.create_design("DeadSubcomponentTessellation")
+    design.add_component("Alive").extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+    dead = design.add_component("Dead")
+    dead.extrude_sketch("Box", Sketch().box(Point2D([5, 5]), 1, 1), 1)
+    assert design.tessellate().n_cells == 24
+
+    dead._is_alive = False
+
+    assert design.tessellate().n_cells == 12
