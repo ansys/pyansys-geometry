@@ -258,7 +258,7 @@ wheels = [
 
 [[package]]
 name = "ansys-geometry-core"
-version = "0.18.4"
+version = "0.18.5"
 source = { editable = "." }
 default-groups = []
 dependencies = [
