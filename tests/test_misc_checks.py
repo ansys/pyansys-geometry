@@ -26,6 +26,7 @@ import numpy as np
 from pint import Quantity
 import pytest
 
+from ansys.geometry.core.connection.backend import BackendType
 from ansys.geometry.core.errors import GeometryRuntimeError
 from ansys.geometry.core.math import Point3D, UnitVector3D
 from ansys.geometry.core.misc import (
@@ -43,6 +44,7 @@ from ansys.geometry.core.misc import (
     deprecated_argument,
     kwargs_passed_not_accepted,
     min_backend_version,
+    not_supported_on_headless,
 )
 from ansys.geometry.core.misc.checks import _build_deprecation_message
 from ansys.geometry.core.misc.measurements import Angle, Distance
@@ -489,6 +491,54 @@ def test_min_version_backend():
         match="The method 'case_no_version' requires a minimum Ansys release version of 24.2.0, but the current version used is 24.1.0 or lower.",  # noqa: E501
     ):
         case_no_version(mock_object)
+
+
+@pytest.mark.parametrize(
+    "backend_type",
+    [BackendType.CORE_WINDOWS, BackendType.CORE_LINUX, BackendType.DISCOVERY_HEADLESS],
+)
+def test_not_supported_on_headless_rejects_core_backends(backend_type):
+    """Test that the decorator rejects the headless backend types."""
+
+    class MockClient:
+        def __init__(self):
+            self.backend_type = backend_type
+
+    class MockObject:
+        def __init__(self):
+            self._grpc_client = MockClient()
+
+    @not_supported_on_headless
+    def mock_method(mock_object):
+        return "called"
+
+    with pytest.raises(
+        GeometryRuntimeError,
+        match="The backend does not support the method 'mock_method' when using headless backends.",
+    ):
+        mock_method(MockObject())
+
+
+@pytest.mark.parametrize(
+    "backend_type",
+    [BackendType.DISCOVERY, BackendType.LINUX_SERVICE, BackendType.SPACECLAIM],
+)
+def test_not_supported_on_headless_allows_other_backends(backend_type):
+    """Test that non-headless backends can run the decorated method."""
+
+    class MockClient:
+        def __init__(self):
+            self.backend_type = backend_type
+
+    class MockObject:
+        def __init__(self):
+            self._grpc_client = MockClient()
+
+    @not_supported_on_headless
+    def mock_method(mock_object):
+        return "called"
+
+    assert mock_method(MockObject()) == "called"
 
 
 @pytest.mark.parametrize(

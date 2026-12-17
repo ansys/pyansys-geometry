@@ -475,6 +475,46 @@ def min_backend_version(major: int, minor: int, service_pack: int):
     return backend_version_decorator
 
 
+def not_supported_on_headless(method: _F) -> _F:
+    """Prevent a method from running on headless backends.
+
+    Raises
+    ------
+    GeometryRuntimeError
+        If the connected backend is headless (CoreService or Discovery Headless).
+    GeometryRuntimeError
+        If the client is not available.
+    """
+    from ansys.geometry.core.errors import GeometryRuntimeError
+    from ansys.geometry.core.logger import LOG
+
+    @functools.wraps(method)
+    def wrapper(*args, **kwargs):
+        from ansys.geometry.core.connection.backend import BackendType
+
+        self = args[0]
+        if hasattr(self, "_grpc_client"):
+            if self._grpc_client is None:
+                raise GeometryRuntimeError(
+                    "The client is not available. You must initialize the client first."
+                )
+            elif self._grpc_client.backend_type in (
+                BackendType.CORE_WINDOWS,
+                BackendType.CORE_LINUX,
+                BackendType.DISCOVERY_HEADLESS,
+            ):
+                raise GeometryRuntimeError(
+                    f"The backend does not support the method '{method.__name__}' "
+                    "when using headless backends."
+                )
+            else:
+                return method(*args, **kwargs)
+        else:
+            LOG.warning("This object does not have a connection with the backend.")
+
+    return wrapper  # type: ignore[return-value]
+
+
 def _build_deprecation_message(
     method_name: str,
     alternative: str | None = None,
