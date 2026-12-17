@@ -305,13 +305,13 @@ class Modeler:
 
     @not_supported_on_headless
     @min_backend_version(27, 1, 0)
-    def undo(self, steps: int | None = None) -> None:
+    def undo(self, steps: int = 1) -> None:
         """Undo operations performed in the current application session.
 
         Parameters
         ----------
-        steps : int, default: None
-            Number of operations to undo. If ``None``, the backend default is used.
+        steps : int, default: 1
+            Number of operations to undo.
 
         Returns
         -------
@@ -334,13 +334,13 @@ class Modeler:
 
     @not_supported_on_headless
     @min_backend_version(27, 1, 0)
-    def redo(self, steps: int | None = None) -> None:
+    def redo(self, steps: int = 1) -> None:
         """Redo operations that were previously undone in the current application session.
 
         Parameters
         ----------
-        steps : int, default: None
-            Number of operations to redo. If ``None``, the backend default is used.
+        steps : int, default: 1
+            Number of operations to redo.
 
         Returns
         -------
