@@ -9,6 +9,282 @@ This document contains the release notes for the PyAnsys Geometry project.
 
 .. towncrier release notes start
 
+`0.18.5 <https://github.com/ansys/pyansys-geometry/releases/tag/v0.18.5>`_ - December 17, 2026
+==============================================================================================
+
+.. tab-set::
+
+
+  .. tab-item:: Added
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Switch to v11.2 for ansys/actions, code style autocommit and autorelease workflow
+          - `#3267 <https://github.com/ansys/pyansys-geometry/pull/3267>`_
+
+        * - Prepare Tool Additions
+          - `#3272 <https://github.com/ansys/pyansys-geometry/pull/3272>`_
+
+        * - Upgrade dependencies
+          - `#3296 <https://github.com/ansys/pyansys-geometry/pull/3296>`_
+
+        * - Adding support for 3.15
+          - `#3302 <https://github.com/ansys/pyansys-geometry/pull/3302>`_
+
+        * - Changing proto-versioning approach for multi-package consumption
+          - `#3332 <https://github.com/ansys/pyansys-geometry/pull/3332>`_
+
+
+  .. tab-item:: Fixed
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Bug converting material units
+          - `#3265 <https://github.com/ansys/pyansys-geometry/pull/3265>`_
+
+
+  .. tab-item:: Documentation
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Fix Vale 3.25.1 errors
+          - `#3252 <https://github.com/ansys/pyansys-geometry/pull/3252>`_
+
+
+  .. tab-item:: Dependencies
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Bump the docs-deps group with 2 updates
+          - `#3247 <https://github.com/ansys/pyansys-geometry/pull/3247>`_, `#3320 <https://github.com/ansys/pyansys-geometry/pull/3320>`_, `#3325 <https://github.com/ansys/pyansys-geometry/pull/3325>`_
+
+        * - Bump pydantic from 2.14.2 to 2.14.3
+          - `#3248 <https://github.com/ansys/pyansys-geometry/pull/3248>`_
+
+        * - Bump quarto-cli from 1.10.20 to 1.11.9
+          - `#3249 <https://github.com/ansys/pyansys-geometry/pull/3249>`_
+
+        * - Bump vtk from 9.7.1 to 9.7.2
+          - `#3250 <https://github.com/ansys/pyansys-geometry/pull/3250>`_
+
+        * - Bump ty from 0.0.95 to 0.0.99
+          - `#3251 <https://github.com/ansys/pyansys-geometry/pull/3251>`_
+
+        * - Bump ansys-tools-common from 0.5.3 to 0.5.4
+          - `#3257 <https://github.com/ansys/pyansys-geometry/pull/3257>`_
+
+        * - Bump semver from 3.1.0 to 3.1.1
+          - `#3258 <https://github.com/ansys/pyansys-geometry/pull/3258>`_
+
+        * - Bump ty from 0.0.99 to 0.0.100
+          - `#3261 <https://github.com/ansys/pyansys-geometry/pull/3261>`_
+
+        * - Bump soupsieve from 2.10 to 4.0
+          - `#3262 <https://github.com/ansys/pyansys-geometry/pull/3262>`_
+
+        * - Bump tornado from 6.6 to 6.6.1
+          - `#3263 <https://github.com/ansys/pyansys-geometry/pull/3263>`_
+
+        * - Bump ty from 0.0.100 to 0.0.103
+          - `#3264 <https://github.com/ansys/pyansys-geometry/pull/3264>`_
+
+        * - Bump ty from 0.0.103 to 0.0.104
+          - `#3266 <https://github.com/ansys/pyansys-geometry/pull/3266>`_
+
+        * - Bump myst-parser from 5.1.0 to 5.2.0 in the docs-deps group
+          - `#3268 <https://github.com/ansys/pyansys-geometry/pull/3268>`_
+
+        * - Bump semver from 3.1.1 to 3.1.2
+          - `#3269 <https://github.com/ansys/pyansys-geometry/pull/3269>`_
+
+        * - Bump geomdl from 5.4.0 to 5.4.1
+          - `#3270 <https://github.com/ansys/pyansys-geometry/pull/3270>`_
+
+        * - Bump ansys-api-discovery from 1.2.19 to 1.2.20
+          - `#3271 <https://github.com/ansys/pyansys-geometry/pull/3271>`_
+
+        * - Bump numpy from 2.5.4 to 2.5.5
+          - `#3273 <https://github.com/ansys/pyansys-geometry/pull/3273>`_
+
+        * - Bump ty from 0.0.104 to 0.0.105
+          - `#3275 <https://github.com/ansys/pyansys-geometry/pull/3275>`_
+
+        * - Bump the grpc-deps group across 1 directory with 2 updates
+          - `#3276 <https://github.com/ansys/pyansys-geometry/pull/3276>`_, `#3319 <https://github.com/ansys/pyansys-geometry/pull/3319>`_
+
+        * - Bump sphinx-autodoc-typehints from 3.17.5 to 3.17.6 in the docs-deps group
+          - `#3277 <https://github.com/ansys/pyansys-geometry/pull/3277>`_
+
+        * - Bump geomdl from 5.4.1 to 5.5.1
+          - `#3278 <https://github.com/ansys/pyansys-geometry/pull/3278>`_
+
+        * - Bump pydantic from 2.14.3 to 2.14.4
+          - `#3279 <https://github.com/ansys/pyansys-geometry/pull/3279>`_
+
+        * - Bump ty from 0.0.105 to 0.0.107
+          - `#3280 <https://github.com/ansys/pyansys-geometry/pull/3280>`_
+
+        * - Bump ansys-api-discovery from 1.2.20 to 1.2.21
+          - `#3284 <https://github.com/ansys/pyansys-geometry/pull/3284>`_
+
+        * - Bump pyyaml from 6.0.3 to 6.0.4
+          - `#3285 <https://github.com/ansys/pyansys-geometry/pull/3285>`_
+
+        * - Bump jupytext from 1.19.6 to 1.19.7 in the docs-deps group
+          - `#3288 <https://github.com/ansys/pyansys-geometry/pull/3288>`_
+
+        * - Bump ty from 0.0.107 to 0.0.108
+          - `#3290 <https://github.com/ansys/pyansys-geometry/pull/3290>`_
+
+        * - Bump the grpc-deps group with 2 updates
+          - `#3292 <https://github.com/ansys/pyansys-geometry/pull/3292>`_
+
+        * - Bump sphinx-autodoc-typehints from 3.17.6 to 3.17.7 in the docs-deps group across 1 directory
+          - `#3293 <https://github.com/ansys/pyansys-geometry/pull/3293>`_
+
+        * - Bump ty from 0.0.108 to 0.0.109
+          - `#3295 <https://github.com/ansys/pyansys-geometry/pull/3295>`_
+
+        * - Bump semver from 3.1.2 to 3.1.3
+          - `#3298 <https://github.com/ansys/pyansys-geometry/pull/3298>`_
+
+        * - Bump pdf2image from 1.17.0 to 1.17.1
+          - `#3299 <https://github.com/ansys/pyansys-geometry/pull/3299>`_
+
+        * - Bump pyvista from 0.49.2 to 0.49.3
+          - `#3300 <https://github.com/ansys/pyansys-geometry/pull/3300>`_
+
+        * - Bump ty from 0.0.109 to 0.0.112
+          - `#3301 <https://github.com/ansys/pyansys-geometry/pull/3301>`_
+
+        * - Bump ty from 0.0.112 to 0.0.113
+          - `#3307 <https://github.com/ansys/pyansys-geometry/pull/3307>`_
+
+        * - Bump ty from 0.0.113 to 0.0.114
+          - `#3310 <https://github.com/ansys/pyansys-geometry/pull/3310>`_
+
+        * - Bump semver from 3.1.3 to 3.2.0
+          - `#3311 <https://github.com/ansys/pyansys-geometry/pull/3311>`_
+
+        * - Bump ansys-api-discovery from 1.2.21 to 1.2.22
+          - `#3312 <https://github.com/ansys/pyansys-geometry/pull/3312>`_
+
+        * - Bump ansys-api-discovery from 1.2.22 to 1.2.23
+          - `#3317 <https://github.com/ansys/pyansys-geometry/pull/3317>`_
+
+        * - Bump ty from 0.0.114 to 0.0.115
+          - `#3318 <https://github.com/ansys/pyansys-geometry/pull/3318>`_
+
+        * - Bump ansys-api-discovery from 1.2.23 to 1.2.24
+          - `#3322 <https://github.com/ansys/pyansys-geometry/pull/3322>`_
+
+        * - Bump semver from 3.2.0 to 3.2.1
+          - `#3323 <https://github.com/ansys/pyansys-geometry/pull/3323>`_
+
+        * - Bump sphinx-autodoc-typehints from 3.17.9 to 3.17.10 in the docs-deps group
+          - `#3328 <https://github.com/ansys/pyansys-geometry/pull/3328>`_
+
+        * - Bump protobuf from 7.36.2 to 7.37.0 in the grpc-deps group
+          - `#3329 <https://github.com/ansys/pyansys-geometry/pull/3329>`_
+
+
+  .. tab-item:: Maintenance
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Update CHANGELOG for v0.18.4
+          - `#3243 <https://github.com/ansys/pyansys-geometry/pull/3243>`_
+
+        * - Switch main geometry service to 272
+          - `#3244 <https://github.com/ansys/pyansys-geometry/pull/3244>`_
+
+        * - Bump the actions group with 3 updates
+          - `#3253 <https://github.com/ansys/pyansys-geometry/pull/3253>`_, `#3294 <https://github.com/ansys/pyansys-geometry/pull/3294>`_, `#3305 <https://github.com/ansys/pyansys-geometry/pull/3305>`_, `#3330 <https://github.com/ansys/pyansys-geometry/pull/3330>`_
+
+        * - Bump https://github.com/ansys/pre-commit-hooks from v0.8.0 to 0.8.1 in the pre-commit-hooks group
+          - `#3254 <https://github.com/ansys/pyansys-geometry/pull/3254>`_
+
+        * - Bump the actions group with 4 updates
+          - `#3255 <https://github.com/ansys/pyansys-geometry/pull/3255>`_
+
+        * - Bump https://github.com/tox-dev/pyproject-fmt from v2.30.3 to 2.30.6 in the pre-commit-hooks group across 1 directory
+          - `#3256 <https://github.com/ansys/pyansys-geometry/pull/3256>`_
+
+        * - Bump docker/login-action from 4.7.0 to 4.8.0 in the actions group across 1 directory
+          - `#3259 <https://github.com/ansys/pyansys-geometry/pull/3259>`_
+
+        * - Bump https://github.com/astral-sh/ruff-pre-commit from v0.17.3 to 0.17.4 in the pre-commit-hooks group
+          - `#3260 <https://github.com/ansys/pyansys-geometry/pull/3260>`_
+
+        * - Bump https://github.com/astral-sh/ruff-pre-commit from v0.17.4 to 0.17.5 in the pre-commit-hooks group
+          - `#3274 <https://github.com/ansys/pyansys-geometry/pull/3274>`_
+
+        * - Remove DeepWiki badge from README
+          - `#3281 <https://github.com/ansys/pyansys-geometry/pull/3281>`_
+
+        * - Bump https://github.com/tox-dev/pyproject-fmt from v2.30.6 to 2.31.0 in the pre-commit-hooks group
+          - `#3282 <https://github.com/ansys/pyansys-geometry/pull/3282>`_
+
+        * - Bump https://github.com/tox-dev/pyproject-fmt from v2.31.0 to 2.31.1 in the pre-commit-hooks group
+          - `#3286 <https://github.com/ansys/pyansys-geometry/pull/3286>`_
+
+        * - Bump the actions group across 1 directory with 19 updates
+          - `#3287 <https://github.com/ansys/pyansys-geometry/pull/3287>`_
+
+        * - Bump the pre-commit-hooks group with 2 updates
+          - `#3289 <https://github.com/ansys/pyansys-geometry/pull/3289>`_, `#3291 <https://github.com/ansys/pyansys-geometry/pull/3291>`_
+
+        * - Bump https://github.com/ansys/pre-commit-hooks from v0.8.3 to 0.8.4 in the pre-commit-hooks group
+          - `#3297 <https://github.com/ansys/pyansys-geometry/pull/3297>`_
+
+        * - Freeze hook versions in the \`\`.pre-commit-config.yaml\`\` file
+          - `#3304 <https://github.com/ansys/pyansys-geometry/pull/3304>`_
+
+        * - Removing Windows 24.2 from constant testing
+          - `#3316 <https://github.com/ansys/pyansys-geometry/pull/3316>`_
+
+        * - Bump https://github.com/tox-dev/pyproject-fmt from v2.31.3 to 2.31.4 in the pre-commit-hooks group
+          - `#3321 <https://github.com/ansys/pyansys-geometry/pull/3321>`_
+
+        * - Bump astral-sh/setup-uv from 10.4.0 to 10.4.2 in the actions group
+          - `#3324 <https://github.com/ansys/pyansys-geometry/pull/3324>`_
+
+        * - Bump the actions group with 18 updates
+          - `#3326 <https://github.com/ansys/pyansys-geometry/pull/3326>`_
+
+        * - Bump https://github.com/ansys/pre-commit-hooks from v0.8.4 to 0.8.5 in the pre-commit-hooks group
+          - `#3327 <https://github.com/ansys/pyansys-geometry/pull/3327>`_
+
+
+  .. tab-item:: Test
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Update test
+          - `#3306 <https://github.com/ansys/pyansys-geometry/pull/3306>`_
+
+        * - Increased coverage for body
+          - `#3308 <https://github.com/ansys/pyansys-geometry/pull/3308>`_
+
+        * - Expanded test coverage for datumpoint
+          - `#3309 <https://github.com/ansys/pyansys-geometry/pull/3309>`_
+
+        * - Added testing coverage for selections API
+          - `#3314 <https://github.com/ansys/pyansys-geometry/pull/3314>`_
+
+
 `0.18.4 <https://github.com/ansys/pyansys-geometry/releases/tag/v0.18.4>`_ - November 05, 2026
 ==============================================================================================
 
