@@ -493,9 +493,12 @@ def test_min_version_backend():
         case_no_version(mock_object)
 
 
-@pytest.mark.parametrize("backend_type", [BackendType.CORE_WINDOWS, BackendType.CORE_LINUX])
+@pytest.mark.parametrize(
+    "backend_type",
+    [BackendType.CORE_WINDOWS, BackendType.CORE_LINUX, BackendType.DISCOVERY_HEADLESS],
+)
 def test_not_supported_on_headless_rejects_core_backends(backend_type):
-    """Test that the decorator rejects the two CoreService backend types."""
+    """Test that the decorator rejects the headless backend types."""
 
     class MockClient:
         def __init__(self):
@@ -511,7 +514,7 @@ def test_not_supported_on_headless_rejects_core_backends(backend_type):
 
     with pytest.raises(
         GeometryRuntimeError,
-        match="The backend does not support the method 'mock_method' when using CoreService.",
+        match="The backend does not support the method 'mock_method' when using headless backends.",
     ):
         mock_method(MockObject())
 
@@ -521,7 +524,7 @@ def test_not_supported_on_headless_rejects_core_backends(backend_type):
     [BackendType.DISCOVERY, BackendType.LINUX_SERVICE, BackendType.SPACECLAIM],
 )
 def test_not_supported_on_headless_allows_other_backends(backend_type):
-    """Test that non-CoreService backends can run the decorated method."""
+    """Test that non-headless backends can run the decorated method."""
 
     class MockClient:
         def __init__(self):
