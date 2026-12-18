@@ -510,7 +510,7 @@ dev = [
     { name = "semver", specifier = "==3.2.1" },
     { name = "six", specifier = "==1.17.0" },
     { name = "sphinx", specifier = "==9.1.1" },
-    { name = "sphinx-autodoc-typehints", specifier = "==3.17.11" },
+    { name = "sphinx-autodoc-typehints", specifier = "==3.17.12" },
     { name = "sphinx-copybutton", specifier = "==0.5.2" },
     { name = "sphinx-jinja", specifier = "==2.0.2" },
     { name = "ty", specifier = "==0.0.115" },
@@ -549,7 +549,7 @@ doc = [
     { name = "semver", specifier = "==3.2.1" },
     { name = "six", specifier = "==1.17.0" },
     { name = "sphinx", specifier = "==9.1.1" },
-    { name = "sphinx-autodoc-typehints", specifier = "==3.17.11" },
+    { name = "sphinx-autodoc-typehints", specifier = "==3.17.12" },
     { name = "sphinx-copybutton", specifier = "==0.5.2" },
     { name = "sphinx-jinja", specifier = "==2.0.2" },
     { name = "vtk", specifier = "==9.7.2" },
@@ -4416,7 +4416,7 @@ wheels = [
 
 [[package]]
 name = "sphinx-autodoc-typehints"
-version = "3.17.11"
+version = "3.17.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils" },
@@ -4424,9 +4424,9 @@ dependencies = [
     { name = "sphinx" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d8/2f/a2113ca1c330b53e2dff69e962793d0ac1f4da15728540f817ac587393e5/sphinx_autodoc_typehints-3.17.11.tar.gz", hash = "sha256:7e5b91d26490fb2b60b1cf6258be38219358323b58c672140ea488520113a8d7", size = 540471, upload-time = "2026-12-14T15:33:41.721Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/3c/ae9dd00679801e9f9ebe3ee4b65aac699132fc6041bf9e59aa1ba9ca7ae4/sphinx_autodoc_typehints-3.17.12.tar.gz", hash = "sha256:453eb6a6b56918b1c7c6b13cafab5dd9293cbb9e93895859e068a29e48a85a04", size = 541178, upload-time = "2026-12-15T00:24:29.184Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e2/78/53f3f4c7ca76247bb3b67aa6ccafffe1a31aa19b6a95dc4e1d0cea0a03bb/sphinx_autodoc_typehints-3.17.11-py3-none-any.whl", hash = "sha256:3986eccecc26ee66cc6d6dab9dc094074e0a92bc5b85f488d8b79ff6312adbbe", size = 209321, upload-time = "2026-12-14T15:33:40.131Z" },
+    { url = "https://files.pythonhosted.org/packages/64/57/71126623cc3005715f26113af6a3b413eeb9de025eb798664783393e8609/sphinx_autodoc_typehints-3.17.12-py3-none-any.whl", hash = "sha256:92a538584bfbf828922178ce840a09a1f7d459987b91326d062a2649c1c39087", size = 209964, upload-time = "2026-12-15T00:24:27.775Z" },
 ]
 
 [[package]]
