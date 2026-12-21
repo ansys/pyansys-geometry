@@ -160,6 +160,15 @@ def test_search_design_curve(modeler: Modeler):
     # Unknown id returns None
     assert design.search_design_curve("non_existent_id") is None
 
+    # check that the search goes through nested components
+    nested = design.add_component("Nested")
+    nested.design_curves.extend(design.design_curves)
+    design.design_curves.clear()
+    found = design.search_design_curve(curves2[0].id)
+    assert found.id == curves2[0].id
+    assert any(found is curve for curve in nested.design_curves)
+    assert design.search_design_curve("non_existent_id") is None
+
 
 def test_delete_design_curve(modeler: Modeler):
     """Test deletion of design curves from a component."""

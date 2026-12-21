@@ -22,10 +22,13 @@
 
 """Testing of geometry commands."""
 
+from unittest.mock import patch
+
 import numpy as np
 from pint import Quantity
 import pytest
 
+import ansys.geometry.core as pyansys_geo
 from ansys.geometry.core._grpc._version import GeometryApiProtos
 from ansys.geometry.core.designer.geometry_commands import (
     DraftSide,
@@ -2899,3 +2902,108 @@ def test_fill_faces(modeler: Modeler):
     assert len(box.faces) == 8
     modeler.geometry_commands.fill([box.faces[-2], box.faces[-1]])
     assert len(box.faces) == 6
+
+
+def test_commands_return_empty_list_on_server_failure(modeler: Modeler):
+    """Test commands that return no bodies or curves when the server cannot perform them."""
+    design = modeler.create_design("ServerFailures")
+    box = design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+    surface = design.create_surface("Circle", Sketch().circle(Point2D([20, 20]), 1))
+    point = design.add_design_point("Point", Point3D([3, 0, 0], UNITS.m))
+    axis = Line(Point3D([0, 0, 0]), UNITVECTOR3D_Z)
+    commands = modeler.geometry_commands
+
+    # Failures the server reports for these inputs
+    assert (
+        commands.extrude_edges_up_to(
+            box.edges[0], box.faces[0], Point3D([0, 0, 0]), UnitVector3D([1, 0, 0])
+        )
+        == []
+    )
+    assert (
+        commands.revolve_faces_by_helix(
+            surface.faces[0], axis, UnitVector3D([1, 0, 0]), 0, 0, 0, True, True
+        )
+        == []
+    )
+    assert commands.revolve_points_by_helix(point, axis, 0, 0, 0, True, True) == []
+
+
+def test_commands_return_empty_list_on_stubbed_server_failure(modeler: Modeler):
+    """Test commands that cannot be made to fail on a real server, stubbing its response."""
+    design = modeler.create_design("StubbedServerFailures")
+    box = design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+    point = design.add_design_point("Point", Point3D([3, 0, 0], UNITS.m))
+    commands = modeler.geometry_commands
+    services = modeler.client.services
+    failure = {"success": False}
+
+    with (
+        patch.object(services.edges, "fill_edge_loops", return_value=failure),
+        patch.object(services.edges, "sweep_edges", return_value=failure),
+        patch.object(services.faces, "sweep_faces", return_value=failure),
+        patch.object(services.model_tools, "detach_faces", return_value=failure),
+        patch.object(services.points, "revolve_points", return_value=failure),
+        patch.object(services.points, "sweep_points", return_value=failure),
+    ):
+        assert commands.fill_edge_loops(box.faces[0].loops[0]) == []
+        assert commands.sweep_edges(box.edges[0], box.edges[1]) == []
+        assert commands.sweep_faces(box.faces[0], box.edges[1]) == []
+        assert commands.detach_faces(box.faces[0]) == []
+        assert commands.revolve_points(point, Line(Point3D([0, 0, 0]), UNITVECTOR3D_Z), 1) == []
+        assert commands.sweep_points(point, box.edges[0], 1) == []
+
+    assert len(design.bodies) == 1
+
+
+def test_revolve_faces_with_circular_edge_axis_raises(modeler: Modeler):
+    """Test that only straight edges can be used as the axis to revolve faces."""
+    design = modeler.create_design("RevolveFacesCircularAxis")
+    cylinder = design.extrude_sketch("Cylinder", Sketch().circle(Point2D([0, 0]), 1), 1)
+    surface = design.create_surface("Square", Sketch().box(Point2D([5, 0]), 1, 1))
+
+    with pytest.raises(ValueError, match="Only edges that are lines"):
+        modeler.geometry_commands.revolve_faces(surface.faces[0], cylinder.edges[0], np.pi / 2)
+
+
+def test_commands_requirements_on_older_backends(modeler: Modeler):
+    """Test the validation errors raised when the backend is too old for an option."""
+    from ansys.geometry.core.shapes.curves.trimmed_curve import TrimmedCurve
+    from ansys.geometry.core.shapes.parameterization import Interval
+
+    design = modeler.create_design("OlderBackendRequirements")
+    box = design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+    point = design.add_design_point("Point", Point3D([0, 0, 0], UNITS.m))
+    trimmed_curve = TrimmedCurve(
+        geometry=Line(Point3D([0, 0, 0]), UnitVector3D([1, 0, 0])),
+        start=Point3D([0, 0, 0]),
+        end=Point3D([1, 0, 0]),
+        interval=Interval(0, 1),
+        length=Quantity(1, UNITS.m),
+    )
+    commands = modeler.geometry_commands
+
+    with patch.object(modeler.client, "_backend_version", (25, 2, 0)):
+        with pytest.raises(ValueError, match="Using a Line as the circular axis"):
+            commands.create_circular_pattern(
+                box.faces[0], Line(Point3D([0, 0, 0]), UNITVECTOR3D_Z), 3, np.pi
+            )
+
+    with patch.object(modeler.client, "_backend_version", (27, 0, 0)):
+        with pytest.raises(ValueError, match="requires v1 and Ansys release 27R1"):
+            commands.move_translate(box, UNITVECTOR3D_Y, 1)
+
+        with pytest.raises(ValueError, match="TrimmedCurve trajectories are not supported"):
+            commands.sweep_points(point, trimmed_curve, 1)
+
+
+def test_detach_faces_with_tracker(modeler: Modeler):
+    """Test detaching faces when the design is updated from the tracker."""
+    design = modeler.create_design("DetachFacesWithTracker")
+    box = design.extrude_sketch("Box", Sketch().box(Point2D([0, 0]), 1, 1), 1)
+
+    with patch.object(pyansys_geo, "USE_TRACKER_TO_UPDATE_DESIGN", True):
+        bodies = modeler.geometry_commands.detach_faces(box.faces[0])
+
+    assert len(bodies) == 1
+    assert bodies[0].is_surface
