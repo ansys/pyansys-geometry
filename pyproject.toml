@@ -88,7 +88,7 @@ doc = [
   "notebook==7.7.0",
   "numpydoc==1.11.0",
   "pdf2image==1.17.1",
-  "quarto-cli==1.11.9",
+  "quarto-cli==1.11.10",
   "sphinx==9.1.1",
   "sphinx-autodoc-typehints==3.17.13",
   "sphinx-copybutton==0.5.2",
