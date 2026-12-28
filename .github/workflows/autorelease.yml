@@ -35,7 +35,7 @@ jobs:
     steps:
       - name: "Run hk-autorelease"
         id: autorelease
-        uses: ansys/actions/hk-autorelease@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+        uses: ansys/actions/hk-autorelease@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
         with:
           release-type: ${{ inputs.release_type }}
           version-source: "pyproject"
